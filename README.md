@@ -1,10 +1,39 @@
 # Mentalhealth / Vorenthaltung von Folgeerscheinung bei Verwendung von Drogen aller Art
-Erklärung von Wirkung von Drogen
-Möglichkeiten für Therapie und Entzug aufzeigen
-Geschichte von Wachstum (z.b. Tabak und die Legalisierung)
+
 Reglementierungen
+
+
+Geografie
+Raumanalyse China
+Darstellung von Handelswegen
+Bevölkerungsdiagramm
+
+
+Geschichte
+Massenmord durch Tabacco China Millionen Menschen sterben
+Unternehmen geschichtlich anschauen 
+Legalisierung von Tabak und anderen Drogen
+
+
+Informatik
+Website mit HTML,Css,Javascript(php)
+Datenschutzaspekt berücksichtigen 
+Übersicht wo die nächste Einrichtung für  Therapie und Entzug ist (z.b. auf Karte)
+Produkt
+
+Gemeinschaftskunde
+Wirtschaft China(China Tabacco)
+Politik und Umgang mit dem Thema
 Berichte von Abhängigen vor und nach Entzug
-Politik und Umgang mit dem Thema (Welt weit)
-Geografische Aspekte berücksichtigen (Handelswege und lieferketten)
-Wie kommt es zur Sucht und welche Rolle spielt da Mentalegsundheit
-übersicht wo der nächste Therapie und Entzugsort ist
+Wie kommt es zur Sucht 
+Welche Rolle spielt da Mentalegesundheit
+Möglichkeiten für Therapie und Entzug aufzeigen
+
+Bio
+Wie reagiert der Körper bei Konsum von Tabak
+Was ist Nikotin und wie funktioniert es 
+Erklärung von Wirkung einer Drogen
+
+Chemie
+
+
