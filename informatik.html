@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Informatik — Akte Tabak</title>
+<meta name="description" content="Aufbau der Website mit HTML, CSS und JavaScript, Datenschutzaspekte und eine echte Umkreissuche nach Beratungsstellen.">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+</head>
+<body>
+<a class="skip-link" href="#hauptinhalt">Zum Inhalt springen</a>
+
+<div class="shell">
+  <aside class="rail">
+    <div class="rail-brand">
+      <span class="stamp-mini">Projektarbeit</span>
+      <h1>Akte&nbsp;Tabak</h1>
+      <p>Sucht &amp; Mental Health<br>fächerübergreifend</p>
+    </div>
+    <nav id="hauptnavigation" aria-label="Fachbereiche"><div id="rail-nav"></div></nav>
+    <div class="rail-foot">9 Akten · HTML / CSS / JS</div>
+  </aside>
+
+  <main id="hauptinhalt">
+    <header class="page-head">
+      <span class="eyebrow">Fach · Informatik</span>
+      <h1>Wie dieses Dossier gebaut ist — und wo deine Daten hingehen</h1>
+      <p class="dek">Technischer Aufbau der Website, Datenschutz-Überlegungen und eine echte Kartensuche nach Hilfsangeboten.</p>
+      <span class="stamp teal">Akte INF</span>
+    </header>
+
+    <article class="content">
+
+      <h2><span class="num">01</span> Website mit HTML, CSS und JavaScript</h2>
+      <p>
+        Diese gesamte Seite besteht aus reinem HTML, CSS und JavaScript — bewusst ohne serverseitige
+        Sprache wie PHP, damit sie sich lokal öffnen und einfach nachvollziehen lässt. Der Aufbau
+        folgt einem einfachen Baukastenprinzip:
+      </p>
+      <div class="card-grid">
+        <div class="card">
+          <span class="card-code">HTML</span>
+          <h4>9 einzelne Seiten</h4>
+          <p>Jedes Fach ist eine eigene .html-Datei ("Akte"), über eine gemeinsame Navigation verlinkt.</p>
+        </div>
+        <div class="card">
+          <span class="card-code">CSS</span>
+          <h4>Ein zentrales Stylesheet</h4>
+          <p>style.css definiert Farben, Typografie und Komponenten (Karten, Zeitleisten, Diagramme) für alle Seiten gemeinsam.</p>
+        </div>
+        <div class="card">
+          <span class="card-code">JS</span>
+          <h4>script.js + karte.js</h4>
+          <p>script.js baut die Navigation aus einer zentralen Liste; karte.js steuert ausschließlich die Umkreissuche auf dieser Seite.</p>
+        </div>
+      </div>
+      <p>
+        Diese Trennung folgt dem Prinzip <em>"Separation of Concerns"</em>: Struktur (HTML),
+        Darstellung (CSS) und Verhalten (JavaScript) sind bewusst in getrennten Dateien organisiert,
+        damit man z. B. das Design ändern kann, ohne den Inhalt anzufassen.
+      </p>
+      <div class="note">
+        <span class="note-label">Warum kein PHP?</span>
+        Für eine reine Informationsseite ohne Login, Formulardaten-Speicherung oder Datenbank ist
+        eine serverseitige Sprache wie PHP nicht notwendig. Die Umkreissuche unten funktioniert
+        vollständig im Browser: Sie sendet Anfragen direkt an einen öffentlichen Kartendienst, ohne
+        einen eigenen Server dazwischenzuschalten. Für eine echte Produktivversion (z. B. mit
+        Nutzerkonten oder eigener Datenbank) wäre serverseitiger Code sinnvoll — dann würden aber
+        auch die Datenschutzpflichten deutlich umfangreicher.
+      </div>
+
+      <h2><span class="num">02</span> Datenschutzaspekte</h2>
+      <p>
+        Gerade bei einem sensiblen Thema wie Sucht ist Datenschutz kein Nebenaspekt, sondern
+        Kernbestandteil der Konzeption. Diese Website folgt dabei bewusst mehreren Grundsätzen:
+      </p>
+      <div class="privacy-box">
+        <span class="note-label">Datenschutz-Grundsätze dieser Seite</span>
+        <ul style="margin-bottom:0;">
+          <li><strong>Kein Tracking:</strong> Es werden keine Cookies gesetzt und kein Analyse- oder Werbe-Tracking eingebunden.</li>
+          <li><strong>Opt-in statt Automatik:</strong> Der eigene Standort wird nur abgefragt, wenn aktiv auf "Standort verwenden" geklickt wird — nie automatisch beim Laden der Seite.</li>
+          <li><strong>Keine Speicherung:</strong> Sucheingaben und Standortdaten werden nur im Arbeitsspeicher des Browsers verarbeitet, nicht auf einem eigenen Server gespeichert oder protokolliert.</li>
+          <li><strong>Datensparsamkeit:</strong> Es wird nur die grobe Position übertragen, die für die Kartensuche nötig ist — keine Namen, Kontaktdaten oder Verlaufsdaten.</li>
+          <li><strong>Transparenz über Dritte:</strong> Kartenkacheln und Ortssuche laufen über den öffentlichen Dienst OpenStreetMap/Nominatim. Diese Anfrage sieht theoretisch die IP-Adresse und den Suchbegriff — wie bei jeder normalen Websuche auch.</li>
+        </ul>
+      </div>
+      <p>
+        Bei einem realen Einsatz (z. B. als offizielles Beratungsangebot) müsste zusätzlich eine
+        vollständige Datenschutzerklärung nach DSGVO vorliegen, die u. a. den genauen
+        Verarbeitungszweck, die Rechtsgrundlage (hier: Einwilligung durch aktiven Klick) und die
+        Widerrufsmöglichkeit dokumentiert. Besonders sensibel ist, dass Standortdaten in Kombination
+        mit einer Sucht-Website Rückschlüsse auf die Gesundheit einer Person zulassen könnten — das
+        zählt nach Art. 9 DSGVO zu den besonders geschützten Datenkategorien.
+      </p>
+
+      <h2><span class="num">03</span> Umkreissuche: Beratung &amp; Entzug in der Nähe</h2>
+      <p>
+        Die folgende Karte sucht live über den öffentlichen Kartendienst OpenStreetMap nach
+        Einträgen zum Suchbegriff "Suchtberatung" in einer eingegebenen Stadt oder am freigegebenen
+        Standort. Die Ergebnisqualität hängt davon ab, wie vollständig Einrichtungen bei
+        OpenStreetMap erfasst sind — bei wichtigen Entscheidungen daher zusätzlich die Nummer gegen
+        Kummer, das Rauchfrei-Telefon oder die Hausärztin/den Hausarzt kontaktieren.
+      </p>
+
+      <div class="map-embed">
+        <div class="map-toolbar">
+          <input type="text" id="karte-suchfeld" placeholder="Stadt oder Region eingeben, z. B. Dresden">
+          <button type="button" id="karte-suchen">Suchen</button>
+          <button type="button" id="karte-orten">📍 Meinen Standort verwenden</button>
+        </div>
+        <div id="karte" role="application" aria-label="Karte mit Beratungsstellen"></div>
+        <p class="hint" id="karte-status">Karte wird geladen …</p>
+        <ul class="result-list" id="karte-ergebnisse"></ul>
+      </div>
+
+      <h2><span class="num">04</span> Produkt-Gedanke: was diese Seite leisten soll</h2>
+      <p>
+        Als "Produkt" betrachtet verfolgt diese Website ein klares Ziel: In wenigen Klicks von
+        nüchterner Information (Zahlen, Geschichte, Chemie) zu konkreter Hilfe (Kontaktstellen,
+        Karte) zu führen — ohne reißerisch oder wertend zu wirken. Die Aktendossier-Optik wurde
+        bewusst gewählt, um dem Thema einen sachlichen, aber nicht kalten Rahmen zu geben.
+      </p>
+
+      <div class="sources">
+        <h2>Verwendete Technik &amp; Dienste</h2>
+        Leaflet.js (Kartendarstellung) · OpenStreetMap-Kachelserver &amp; Nominatim-Suche (Geodaten) ·
+        Google Fonts: Fraunces, Source Serif 4, IBM Plex Mono
+      </div>
+
+    </article>
+
+    <nav class="content page-nav" aria-label="Seitennavigation">
+      <a class="prev" href="chemie.html"><span class="dir">← Zurück</span><span class="title">Chemie</span></a>
+      <a class="next" href="erfahrungsberichte.html"><span class="dir">Weiter →</span><span class="title">Erfahrungsberichte</span></a>
+    </nav>
+  </main>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="script.js"></script>
+<script src="karte.js"></script>
+</body>
+</html>
